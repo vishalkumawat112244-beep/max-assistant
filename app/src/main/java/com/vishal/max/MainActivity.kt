@@ -1,6 +1,7 @@
 package com.vishal.max
 
 import android.Manifest
+import android.app.Activity
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.BitmapFactory
@@ -24,7 +25,6 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,7 +55,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -183,7 +182,7 @@ fun MaxAssistantScreen() {
     val speechLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartActivityForResult()
     ) { result ->
-        if (result.resultCode == ComponentActivity.RESULT_OK) {
+        if (result.resultCode == Activity.RESULT_OK) {
             val matches = result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)
             val text = matches?.firstOrNull().orEmpty()
             handleUserSpeech(text)
@@ -285,8 +284,7 @@ fun MaxAssistantScreen() {
     } else {
         (sin(motionPhase.toDouble()) * 2.0).toFloat()
     }
-
-    Box(
+        Box(
         modifier = Modifier
             .fillMaxSize()
             .background(
@@ -305,7 +303,6 @@ fun MaxAssistantScreen() {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.SpaceBetween
         ) {
-            // Top Bar: Profile Icon | Glowing Max Badge | Three Dots Menu
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -436,7 +433,6 @@ fun MaxAssistantScreen() {
                 }
             }
 
-            // Center Character with Glowing Ring + Lip-Sync & Movement
             Box(
                 modifier = Modifier
                     .weight(1f)
@@ -494,7 +490,6 @@ fun MaxAssistantScreen() {
                         }
                     }
 
-                    // Lip-sync overlay animation when Max is speaking
                     if (isSpeaking) {
                         val lipOpenFactor = ((sin(motionPhase * 3.2) + 1.0) * 0.5).toFloat()
                         Canvas(
@@ -515,7 +510,6 @@ fun MaxAssistantScreen() {
                 }
             }
 
-            // Bottom Waves + Status + Mic Button
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 modifier = Modifier.fillMaxWidth()
